@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Note</title>
+<style>
+  :root {
+    --ink: #111111;
+    --paper: #f6f6f3;
+    --accent: #2743e0;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  main {
+    width: 100%;
+    max-width: 460px;
+    background: #fff;
+    border: 2px solid var(--ink);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  button {
+    font: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 12px 24px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+  }
+  button:hover { background: var(--accent); }
+  .empty { color: #999; text-align: center; }
+</style>
+</head>
+<body>
+  <main>
+    <pre id="text"></pre>
+    <button id="copy" hidden>Copy text</button>
+  </main>
+
+<script>
+  const textEl = document.getElementById('text');
+  const copyBtn = document.getElementById('copy');
+  const raw = location.hash.slice(1);
+
+  if (raw) {
+    let text;
+    try {
+      text = decodeURIComponent(raw);
+    } catch (e) {
+      text = raw; // show as-is if decoding fails
+    }
+    textEl.textContent = text;
+    copyBtn.hidden = false;
+    copyBtn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(text);
+      copyBtn.textContent = 'Copied';
+      setTimeout(() => copyBtn.textContent = 'Copy text', 1500);
+    });
+  } else {
+    textEl.innerHTML = '<span class="empty">No text in this link.</span>';
+  }
+</script>
+</body>
+</html>
